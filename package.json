@@ -1,0 +1,40 @@
+{
+  "name": "subgroup",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers 订阅多源聚合与智能分流引擎 - 零运行时依赖单文件实现，支持 Clash / Sing-box / Base64 / Raw 自动适配。",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "masterhulab <masterhulab@gmail.com>",
+  "homepage": "https://github.com/masterhulab/cf-sub-group#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/masterhulab/cf-sub-group.git"
+  },
+  "bugs": {
+    "url": "https://github.com/masterhulab/cf-sub-group/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "subscription",
+    "clash",
+    "mihomo",
+    "sing-box",
+    "v2ray",
+    "proxy"
+  ],
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:noauth": "wrangler dev --var DEV_NO_AUTH:1",
+    "dev:sandbox": "wrangler dev --port 8788 --var DEV_NO_AUTH:1 --persist-to .wrangler/sandbox",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "lint": "node --check _worker.js"
+  },
+  "devDependencies": {
+    "wrangler": "^3.60.0"
+  }
+}

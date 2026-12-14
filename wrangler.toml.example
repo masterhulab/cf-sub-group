@@ -1,0 +1,60 @@
+# 复制为 wrangler.toml 后再改成本地/你自己的值：
+#     cp wrangler.toml.example wrangler.toml      # macOS / Linux
+#     copy wrangler.toml.example wrangler.toml    # Windows CMD
+#
+# wrangler.toml 已被 .gitignore 忽略，请不要提交 —— 它含有你的 KV id 与令牌。
+# 只改这个 .example 文件来补充"新出现的配置项"，方便其他人同步。
+
+name = "subgroup"
+main = "_worker.js"
+compatibility_date = "2025-09-01"
+
+# 绑定 KV(管理页配置存储 / 分享令牌 / 管理员密码), 必选
+# 在 Cloudflare 控制台创建 KV Namespace 后, 把 id 填到这里。
+# 本地 `wrangler dev` 可用 "local" 占位; 部署前必须换成真实 id, 否则部署会失败。
+[[kv_namespaces]]
+binding = "CFSUB_KV"
+id = "local"
+preview_id = "local"
+
+[vars]
+# 上游订阅地址, 每行一个或逗号分隔
+SUB_URLS = ""
+# 手动节点链接(可选)
+MANUAL_NODES = ""
+# 订阅显示名称
+SUB_NAME = "SubGroup"
+
+# ⚠️ 必须改掉！留空 = 任何人都能拉取你的订阅。
+# 建议用 `openssl rand -hex 16` 或 uuidv4 生成。
+SUB_TOKEN = ""
+
+# 地区分组: 节点数小于此值并入"其他"
+GROUP_MIN = "3"
+# 倍率子分组: 节点数小于此值并入基础组
+GROUP_SUB_MIN = "2"
+# 拉取上游时使用的 UA
+UA = "clash-verge/v1.3.8"
+# 缓存秒数
+CACHE_TTL = "600"
+# GEOIP 兜底: 空/off 关闭; ip-api 启用(仅对未识别地区且 server 为 IP 的节点)
+GEOIP = "off"
+# RENAME = off 可关闭自动重命名(默认开启)
+RENAME = "on"
+# EMOJI = off 时节点名前缀不加地区 emoji(默认开启)
+EMOJI = "on"
+# KEEP_NAME = on 时重命名追加原节点名后缀(默认关闭)
+KEEP_NAME = "off"
+# INCLUDE / EXCLUDE 正则(每行一个)
+INCLUDE = ""
+EXCLUDE = ""
+# Clash 输出规则
+RULES = ""
+# 管理端登录会话有效期(分钟), 默认 30
+SESSION_TTL = "30"
+# 会话签名密钥(可选但建议): 随机长字符串; 不设置则由 KV 自动生成
+# SESSION_SECRET = "REPLACE_WITH_RANDOM_STRING"
+# 本地开发免密进管理页(仅 localhost 生效, 部署到公网自动失效)。
+# 默认关闭 —— 这样 `npm run dev` 的行为与线上完全一致, 可以本地验证真实登录流程。
+# 只在嫌反复登录麻烦时临时打开: `npm run dev:noauth`
+DEV_NO_AUTH = "0"

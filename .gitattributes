@@ -1,0 +1,29 @@
+# 统一行尾：项目在 Windows 上开发、在 Linux 上跑 CI，且 _worker.js 的模板字符串对 \r 敏感
+* text=auto eol=lf
+
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.cjs   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# 二进制
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+
+# GitHub 语言统计：把测试与文档排除，让统计反映真实产品代码
+test/*      linguist-documentation=false
+*.md        linguist-documentation

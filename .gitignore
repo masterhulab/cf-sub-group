@@ -1,0 +1,40 @@
+# Dependencies & local runtime state
+node_modules/
+dist/
+.wrangler/
+.mf/
+
+# Local configs containing secrets or KV IDs (keep only *.example tracked)
+wrangler.toml
+wrangler.toml.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# Test artifacts & temporary files
+coverage/
+test-result.json
+test-*.json
+test/.tmp-*
+/.tmp-*
+*.tmp
+tmp/
+
+# Editor / IDE & OS metadata
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
