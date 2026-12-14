@@ -1,0 +1,12 @@
+SUB_URLS = "https://example.com/sub1,https://example.com/sub2"
+MANUAL_NODES = "vless://uuid@example.com:443?type=ws&security=tls&sni=example.com#东京0.1倍"
+SUB_NAME = "SubGroup"
+SUB_TOKEN = "dev-sub-token"
+GROUP_MIN = "3"
+GROUP_SUB_MIN = "2"
+GEOIP = "off"
+# 会话签名密钥: 随机长字符串。不设置则由 KV 自动生成。
+SESSION_SECRET = "dev-only-change-me-to-a-long-random-string"
+# 本地免密进管理页(仅 localhost 生效)。默认 0 = 与线上行为一致, 可本地验证真实登录。
+# 临时免密调试用 `npm run dev:noauth`, 无需改这里。
+DEV_NO_AUTH = "0"
