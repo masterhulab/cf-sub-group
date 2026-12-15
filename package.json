@@ -32,6 +32,8 @@
     "dev:sandbox": "wrangler dev --port 8788 --var DEV_NO_AUTH:1 --persist-to .wrangler/sandbox",
     "deploy": "wrangler deploy",
     "deploy:dry": "wrangler deploy --dry-run",
+    "check": "node test/check.mjs",
+    "test": "node test/check.mjs && node test/core.test.mjs && node test/regression.test.mjs && node test/integration.test.mjs && node test/ui.test.mjs",
     "lint": "node --check _worker.js"
   },
   "devDependencies": {
