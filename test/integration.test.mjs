@@ -875,6 +875,25 @@ section('管理员修改密码与配置导入 API');
   assert(testDiagRes.status === 200 && testDiag.ok && typeof testDiag.elapsedMs === 'number'
     && testDiag.droppedCount === 1 && testDiag.droppedSample[0].type === 'trojan',
     '/admin/api _test 返回耗时 elapsedMs 与丢弃残缺节点诊断');
+  assert(testDiag.nodesTotal === 1 && Array.isArray(testDiag.nodes) && testDiag.nodes.length === 1
+    && testDiag.nodes[0].type === 'trojan' && testDiag.nodes[0].server === '3.3.3.3' && testDiag.nodes[0].port === 443,
+    '/admin/api _test 返回 nodesTotal 与节点明细');
+  assert(!('password' in testDiag.nodes[0]) && !('uuid' in testDiag.nodes[0]) && !('raw' in testDiag.nodes[0]),
+    '/admin/api _test nodes 明细严格脱敏（不含 password/uuid/raw）');
+  let sbPreview = null;
+  try { sbPreview = JSON.parse(testDiag.previews.singbox); } catch {}
+  assert(testDiag.previews && testDiag.previews.clash.includes('proxies:') && sbPreview && Array.isArray(sbPreview.outbounds)
+    && testDiag.previews.base64.length > 0 && testDiag.previews.raw.includes('trojan://'),
+    '/admin/api _test 返回合法四格式 previews');
+  assert(testDiag.previewTruncated && testDiag.previewTruncated.clash === false && testDiag.previewTruncated.singbox === false,
+    '/admin/api _test 返回 previewTruncated 标记');
+  const emptyTestRes = await (await worker.fetch(adminReq('/admin/api', {
+    method: 'POST', cookie,
+    body: JSON.stringify({ _test: true, sources: [], manualNodes: [] }),
+  }), envX, ctx)).json();
+  assert(emptyTestRes.nodesTotal === 0 && Array.isArray(emptyTestRes.nodes) && emptyTestRes.nodes.length === 0
+    && emptyTestRes.previews && Object.keys(emptyTestRes.previews).length === 0,
+    '/admin/api _test 空来源返回空 nodes 与空 previews');
 
   const enPortal = await (await worker.fetch(new Request(API_BASE + '/?token=' + encodeURIComponent(envX.SUB_TOKEN || 'sub-tok') + '&lang=en', {
     headers: { Accept: 'text/html' },

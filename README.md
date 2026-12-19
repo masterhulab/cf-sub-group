@@ -7,7 +7,7 @@
 [![CI](https://github.com/masterhulab/cf-sub-group/actions/workflows/ci.yml/badge.svg)](https://github.com/masterhulab/cf-sub-group/actions/workflows/ci.yml)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Tests: 898 Passed](https://img.shields.io/badge/Tests-898%20Passed-success.svg)](#-本地开发与测试)
+[![Tests: 911 Passed](https://img.shields.io/badge/Tests-911%20Passed-success.svg)](#-本地开发与测试)
 [![Zero Dependencies](https://img.shields.io/badge/Runtime%20Deps-0-brightgreen.svg)](#-简介)
 
 [主要功能](#-主要功能) • [界面预览](#-界面预览) • [部署指南](#-部署指南) • [客户端接入](#-客户端接入) • [环境变量](#-环境变量与参数) • [安全说明](#-安全说明)
@@ -64,7 +64,7 @@
 ### 🎨 Web 管理控制台与访客页
 - 四个页面均支持手动切换浅色 / 深色 / 跟随系统主题（本地持久化防闪烁）与中英双语切换，兼容桌面端与移动端。
 - 概览页提供 4 张带单位的 KPI 跳转卡、主订阅门户快捷入口、离线纯 JS SVG 二维码弹窗与 10 项对称配置摘要；来源页与规则页支持条数统计及正则 / 地区表 JSON 实时校验；高级选项为 `SUB_TOKEN` 提供一键复制与显隐切换，备份页支持直接选择本地 `.json` 文件导入。
-- 内置抓取测试面板，在不修改服务端配置的前提下展示抓取耗时、结构化流量信息、丢弃残缺节点明细、分组柱状图与各格式体积，并支持一键复制单组订阅链接；支持在线修改管理员密码与弱令牌警告。
+- 内置抓取测试面板，在不修改服务端配置的前提下展示抓取耗时、结构化流量信息、丢弃残缺节点明细、分组柱状图与各格式体积，支持一键复制单组订阅链接，并提供可按分组/协议/关键词筛选的**脱敏节点明细**及 **Clash / Sing-box / Base64 / Raw 配置预览与复制下载**；支持在线修改管理员密码与弱令牌警告。
 - 浏览器打开有效订阅链接时展示订阅者门户，支持 Clash / Sing-box / Shadowrocket 一键唤起导入、离线多格式扫码订阅、单格式复制/打开与折叠式客户端快速接入指引（自动遵循分享令牌格式白名单）；登录页、门户页与提示页支持统一配置 GitHub / Telegram / 自定义外链及默认关闭的可选推荐展示卡片。
 
 ---
@@ -189,12 +189,12 @@ https://你的域名/?token=<SUB_TOKEN或分享令牌>[&format=clash|singbox|bas
 
 ## 🧪 本地开发与测试
 
-仓库包含五套不依赖浏览器的测试脚本，当前共 **898** 项检查与测试通过：
+仓库包含五套不依赖浏览器的测试脚本，当前共 **911** 项检查与测试通过：
 
 ```bash
 npm run lint   # JS 语法检查
 npm run check  # 静态与内联脚本编译检查 (74 项)
-npm test       # 运行全部测试套件 (898 项)
+npm test       # 运行全部测试套件 (911 项)
 ```
 
 | 文件 | 覆盖内容 | 数量 |
@@ -202,8 +202,8 @@ npm test       # 运行全部测试套件 (898 项)
 | `test/check.mjs` | 语法、LF 行尾、模板闭合、内联脚本编译、XSS 转义、i18n 对齐、主题与静态 QR 守卫、CSS 变量完整性 | 74 |
 | `test/core.test.mjs` | 协议解析、异常链接拦截、地区/倍率识别、分组守恒、各格式渲染、纯 JS SVG 二维码校验、SSRF 与签名函数 | 299 |
 | `test/regression.test.mjs` | include/exclude/rules 生效、脏节点拦截与测试诊断、受限门户权限过滤、KV 写入节流、响应头与 YAML 转义 | 69 |
-| `test/integration.test.mjs` | 管理 API、异常体/未知 action/重定向 SSRF/KV 容错、分享令牌控制、社交与推荐配置、双语门户与提示页 | 190 |
-| `test/ui.test.mjs` | 使用 `node:vm` 与 DOM 桩件执行四个页面的内联前端脚本、主题/语言切换、二维码与按钮交互 | 266 |
+| `test/integration.test.mjs` | 管理 API、异常体/未知 action/重定向 SSRF/KV 容错、节点明细脱敏与配置预览、分享令牌与双语门户 | 195 |
+| `test/ui.test.mjs` | 使用 `node:vm` 与 DOM 桩件执行四个页面的内联前端脚本、主题/语言切换、节点筛选预览与按钮交互 | 274 |
 
 ---
 

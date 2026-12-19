@@ -5750,6 +5750,75 @@ body.has-dirty #toast{bottom:calc(78px + var(--safe-b))}
 .size-row{display:flex;flex-wrap:wrap;gap:10px}
 .size-row span{flex:1;min-width:92px;background:var(--card-hi);border-radius:var(--r-2);padding:12px 14px;font-size:12px;color:var(--fg-2);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .size-row b{display:block;font-size:15px;font-weight:650;color:var(--fg);letter-spacing:-.3px;margin-bottom:3px}
+.test-insp{
+  margin-top:20px;border:1px solid var(--line);border-radius:var(--r-3);
+  background:var(--card-bg);overflow:hidden;
+}
+.test-insp-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;background:var(--card-hi);border-bottom:1px solid var(--line);
+}
+.test-subtabs{display:flex;align-items:center;gap:6px}
+.test-subtab{
+  all:unset;box-sizing:border-box;cursor:pointer;font-size:12.5px;font-weight:600;
+  padding:5px 12px;border-radius:var(--r-pill);color:var(--fg-2);
+  border:1px solid transparent;transition:all var(--t-fast) var(--ease);
+}
+.test-subtab:hover{color:var(--fg);background:var(--fill-2)}
+.test-subtab.on{background:var(--btn-bg);color:var(--btn-fg)}
+.node-tools,.cfg-tools{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;background:var(--card-bg);
+}
+.node-tools select,.node-tools input{
+  width:auto;min-height:34px;padding:5px 10px;font-size:12.5px;border-radius:var(--r-2);
+  border:1px solid var(--input-bd);background:var(--input-bg);color:var(--fg);
+}
+.node-tools select{min-width:128px}
+.node-tools input[type="search"]{flex:1;min-width:180px}
+.node-cnt{margin-left:auto;font-size:12px;color:var(--fg-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.node-list{max-height:340px;overflow-y:auto;border-top:1px solid var(--line)}
+.node-row{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12.5px;
+  border-bottom:1px solid var(--line);transition:background var(--t-fast);
+}
+.node-row:last-child{border-bottom:0}
+.node-row:hover{background:var(--fill)}
+.node-proto{
+  flex:none;font-family:var(--font-mono);font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:var(--r-1);
+  background:var(--fill-2);color:var(--fg-2);border:1px solid var(--line);min-width:56px;text-align:center;
+}
+.node-main{flex:1;min-width:0}
+.node-main b{display:block;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-main span{display:block;font-size:11.5px;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-meta{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+.node-grp{
+  font-size:11.5px;padding:2px 8px;border-radius:var(--r-pill);
+  background:var(--fill-2);color:var(--fg-2);white-space:nowrap;
+}
+.node-ep{
+  font-family:var(--font-mono);font-size:11.5px;color:var(--fg-3);
+  max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.node-empty{padding:26px 16px;text-align:center;font-size:12.5px;color:var(--fg-3)}
+.cfg-tools-acts{margin-left:auto;display:flex;align-items:center;gap:6px}
+.cfg-trunc{
+  padding:7px 14px;font-size:11.5px;color:var(--warn);border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--warn) 8%,transparent);
+}
+.cfg-pre{
+  margin:0;padding:14px 16px;max-height:360px;overflow:auto;
+  border-top:1px solid var(--line);background:var(--input-bg);color:var(--fg);
+  font-family:var(--font-mono);font-size:12px;line-height:1.55;white-space:pre;
+  scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
+}
+@media (max-width:640px){
+  .node-tools select,.node-tools input[type="search"]{flex:1 1 100%;width:100%}
+  .node-cnt,.cfg-tools-acts{margin-left:0;width:100%;justify-content:flex-end}
+  .node-row{flex-wrap:wrap;gap:6px 8px}
+  .node-meta{width:100%;justify-content:space-between}
+}
 .empty,.loading{color:var(--fg-2);font-size:13.5px;padding:18px 0;line-height:1.6}
 
 /* Share token list and cards */
@@ -7650,6 +7719,18 @@ var I18N = {
     "test.groupCopied": "已复制分组「{g}」的订阅链接",
     "test.failedSources": "抓取失败的来源（{n}）",
     "test.sizesTitle": "各客户端配置输出体积",
+    "test.tabNodes": "节点明细",
+    "test.tabPreview": "配置预览",
+    "test.allGroups": "全部分组",
+    "test.allProtos": "全部协议",
+    "test.searchPh": "搜索节点名、原名或服务器…",
+    "test.nodeMatch": "显示 {n} / {total} 个节点",
+    "test.nodeNoMatch": "没有符合筛选条件的节点",
+    "test.nodeCapped": "仅展示前 {n} 个节点",
+    "test.copyCfg": "复制配置",
+    "test.dlCfg": "下载文件",
+    "test.cfgCopied": "已复制 {fmt} 配置",
+    "test.cfgTruncated": "配置较长，仅预览前 64 KB",
 
     "toast.saved": "配置已保存",
     "toast.saving": "保存中…",
@@ -8073,6 +8154,18 @@ var I18N = {
     "test.groupCopied": "Copied subscription URL for group '{g}'",
     "test.failedSources": "Failed Sources ({n})",
     "test.sizesTitle": "Output Sizes per Client Format",
+    "test.tabNodes": "Node Explorer",
+    "test.tabPreview": "Config Preview",
+    "test.allGroups": "All Groups",
+    "test.allProtos": "All Protocols",
+    "test.searchPh": "Search node name, original name or host...",
+    "test.nodeMatch": "Showing {n} of {total} nodes",
+    "test.nodeNoMatch": "No nodes match the current filter",
+    "test.nodeCapped": "Showing first {n} nodes",
+    "test.copyCfg": "Copy",
+    "test.dlCfg": "Download",
+    "test.cfgCopied": "Copied {fmt} config",
+    "test.cfgTruncated": "Preview truncated to first 64 KB",
 
     "toast.saved": "Configuration saved successfully",
     "toast.saving": "Saving...",
@@ -8778,6 +8871,61 @@ function renderTest(res){
       '<span><b>' + fmtBytes(fm.raw) + '</b>Raw</span>' +
       '</div></div>';
   }
+  var inspNodes = Array.isArray(res.nodes) ? res.nodes : [];
+  var inspPreviews = (res.previews && typeof res.previews === 'object') ? res.previews : {};
+  var inspTrunc = (res.previewTruncated && typeof res.previewTruncated === 'object') ? res.previewTruncated : {};
+  var hasInsp = res.total > 0 && (inspNodes.length > 0 || Object.keys(inspPreviews).length > 0);
+  if (hasInsp){
+    var gOpts = '<option value="">' + escapeHtml(T('test.allGroups')) + '</option>';
+    var pSeen = {};
+    var pList = [];
+    for (i = 0; i < res.groups.length; i++){
+      var gl = res.groups[i].label;
+      gOpts += '<option value="' + escapeHtml(gl) + '">' + escapeHtml(gl) + ' (' + res.groups[i].count + ')</option>';
+    }
+    for (i = 0; i < inspNodes.length; i++){
+      var pt = String(inspNodes[i].type || '').toLowerCase();
+      if (pt && !pSeen[pt]) { pSeen[pt] = true; pList.push(pt); }
+    }
+    pList.sort();
+    var pOpts = '<option value="">' + escapeHtml(T('test.allProtos')) + '</option>';
+    for (i = 0; i < pList.length; i++){
+      pOpts += '<option value="' + escapeHtml(pList[i]) + '">' + escapeHtml(pList[i].toUpperCase()) + '</option>';
+    }
+    h += '<div class="test-insp">' +
+      '<div class="test-insp-hd">' +
+        '<div class="test-subtabs">' +
+          '<button type="button" class="test-subtab on" data-insp="nodes">' + escapeHtml(T('test.tabNodes')) + '</button>' +
+          '<button type="button" class="test-subtab" data-insp="preview">' + escapeHtml(T('test.tabPreview')) + '</button>' +
+        '</div>' +
+        '<span class="node-cnt" id="testNodeCount"></span>' +
+      '</div>' +
+      '<div data-insp-pane="nodes">' +
+        '<div class="node-tools">' +
+          '<select id="testNodeGroup" aria-label="' + escapeHtml(T('test.allGroups')) + '">' + gOpts + '</select>' +
+          '<select id="testNodeProto" aria-label="' + escapeHtml(T('test.allProtos')) + '">' + pOpts + '</select>' +
+          '<input type="search" id="testNodeSearch" placeholder="' + escapeHtml(T('test.searchPh')) + '" aria-label="' + escapeHtml(T('test.searchPh')) + '">' +
+        '</div>' +
+        '<div class="node-list" id="testNodeList"></div>' +
+      '</div>' +
+      '<div data-insp-pane="preview" style="display:none">' +
+        '<div class="cfg-tools">' +
+          '<div class="test-subtabs">' +
+            '<button type="button" class="test-subtab on" data-cfg-fmt="clash">Clash YAML</button>' +
+            '<button type="button" class="test-subtab" data-cfg-fmt="singbox">Sing-box</button>' +
+            '<button type="button" class="test-subtab" data-cfg-fmt="base64">Base64</button>' +
+            '<button type="button" class="test-subtab" data-cfg-fmt="raw">Raw</button>' +
+          '</div>' +
+          '<div class="cfg-tools-acts">' +
+            '<button type="button" class="btn soft sm" id="btnTestCopyCfg">' + escapeHtml(T('test.copyCfg')) + '</button>' +
+            '<button type="button" class="btn soft sm" id="btnTestDlCfg">' + escapeHtml(T('test.dlCfg')) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cfg-trunc" id="testCfgTrunc" style="display:none">' + escapeHtml(T('test.cfgTruncated')) + '</div>' +
+        '<pre class="cfg-pre" id="testCfgPre"></pre>' +
+      '</div>' +
+    '</div>';
+  }
   box.innerHTML = h;
   box.querySelectorAll('.gcopy').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -8796,6 +8944,101 @@ function renderTest(res){
       } else { prompt(T('toast.promptCopy'), u); }
     });
   });
+  if (hasInsp){
+    var selG = box.querySelector('#testNodeGroup');
+    var selP = box.querySelector('#testNodeProto');
+    var inpQ = box.querySelector('#testNodeSearch');
+    var listEl = box.querySelector('#testNodeList');
+    var cntEl = box.querySelector('#testNodeCount');
+    var cfgPre = box.querySelector('#testCfgPre');
+    var cfgTrunc = box.querySelector('#testCfgTrunc');
+    var curCfgFmt = 'clash';
+    var totalNum = typeof res.nodesTotal === 'number' ? res.nodesTotal : inspNodes.length;
+    function renderNodeRows(){
+      if (!listEl) return;
+      var gf = selG ? selG.value : '';
+      var pf = selP ? selP.value : '';
+      var qf = inpQ ? String(inpQ.value || '').trim().toLowerCase() : '';
+      var rows = [];
+      for (var ri = 0; ri < inspNodes.length; ri++){
+        var nd = inspNodes[ri];
+        if (gf && nd.group !== gf) continue;
+        if (pf && String(nd.type || '').toLowerCase() !== pf) continue;
+        if (qf){
+          var hay = ((nd.name || '') + ' ' + (nd.orig || '') + ' ' + (nd.server || '') + ' ' + (nd.type || '') + ' ' + (nd.group || '')).toLowerCase();
+          if (hay.indexOf(qf) < 0) continue;
+        }
+        var sub = (nd.orig && nd.orig !== nd.name) ? ('<span>' + escapeHtml(nd.orig) + '</span>') : '';
+        rows.push('<div class="node-row">' +
+          '<span class="node-proto">' + escapeHtml(String(nd.type || '?')) + '</span>' +
+          '<div class="node-main"><b>' + escapeHtml(nd.name || '-') + '</b>' + sub + '</div>' +
+          '<div class="node-meta"><span class="node-grp">' + escapeHtml(nd.group || '-') + '</span>' +
+          '<span class="node-ep">' + escapeHtml((nd.server || '') + (nd.port ? (':' + nd.port) : '')) + '</span></div>' +
+        '</div>');
+      }
+      if (!rows.length){
+        listEl.innerHTML = '<div class="node-empty">' + escapeHtml(T('test.nodeNoMatch')) + '</div>';
+      } else {
+        listEl.innerHTML = rows.join('');
+      }
+      if (cntEl){
+        var cTxt = T('test.nodeMatch').replace('{n}', String(rows.length)).replace('{total}', String(totalNum));
+        if (totalNum > inspNodes.length) cTxt += ' · ' + T('test.nodeCapped').replace('{n}', String(inspNodes.length));
+        cntEl.textContent = cTxt;
+      }
+    }
+    function renderCfgPreview(){
+      if (!cfgPre) return;
+      cfgPre.textContent = String(inspPreviews[curCfgFmt] || '');
+      if (cfgTrunc) cfgTrunc.style.display = inspTrunc[curCfgFmt] ? '' : 'none';
+    }
+    if (selG) selG.addEventListener('change', renderNodeRows);
+    if (selP) selP.addEventListener('change', renderNodeRows);
+    if (inpQ) inpQ.addEventListener('input', renderNodeRows);
+    box.querySelectorAll('[data-insp]').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var target = tab.getAttribute('data-insp');
+        box.querySelectorAll('[data-insp]').forEach(function(x){ x.classList.toggle('on', x === tab); });
+        box.querySelectorAll('[data-insp-pane]').forEach(function(p){
+          p.style.display = (p.getAttribute('data-insp-pane') === target) ? '' : 'none';
+        });
+        if (target === 'preview') renderCfgPreview();
+      });
+    });
+    box.querySelectorAll('[data-cfg-fmt]').forEach(function(fb){
+      fb.addEventListener('click', function(){
+        curCfgFmt = fb.getAttribute('data-cfg-fmt') || 'clash';
+        box.querySelectorAll('[data-cfg-fmt]').forEach(function(x){ x.classList.toggle('on', x === fb); });
+        renderCfgPreview();
+      });
+    });
+    var btnCopyCfg = box.querySelector('#btnTestCopyCfg');
+    if (btnCopyCfg) btnCopyCfg.addEventListener('click', function(){
+      var txt = String(inspPreviews[curCfgFmt] || '');
+      var msg = T('test.cfgCopied').replace('{fmt}', curCfgFmt.toUpperCase());
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast(msg, 'ok'); }, function(){ prompt(T('toast.promptCopy'), txt); });
+      } else { prompt(T('toast.promptCopy'), txt); }
+    });
+    var btnDlCfg = box.querySelector('#btnTestDlCfg');
+    if (btnDlCfg) btnDlCfg.addEventListener('click', function(){
+      var txt = String(inspPreviews[curCfgFmt] || '');
+      var extMap = { clash: '.yaml', singbox: '.json', base64: '.txt', raw: '.txt' };
+      var mimeMap = { clash: 'text/yaml;charset=utf-8', singbox: 'application/json;charset=utf-8', base64: 'text/plain;charset=utf-8', raw: 'text/plain;charset=utf-8' };
+      var baseName = (val('name') || 'SubGroup').trim().replace(/[^a-zA-Z0-9._-]+/g, '-');
+      var fn = baseName + '-' + curCfgFmt + (extMap[curCfgFmt] || '.txt');
+      try {
+        var blob = new Blob([txt], { type: mimeMap[curCfgFmt] || 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = fn;
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 100);
+      } catch(e){ toast(T('toast.saveFail') + e.message, 'err'); }
+    });
+    renderNodeRows();
+    renderCfgPreview();
+  }
 }
 
 if($("btnTest")) $("btnTest").addEventListener("click", async function(){
@@ -9793,7 +10036,7 @@ async function runTestBuild(body, env, ctx) {
     if (!isSafeUrl(s)) return { ok: false, error: '配置包含不安全的订阅地址: ' + s };
   }
   if (!testCfg.sources.length && !testCfg.manualNodes.length) {
-    return { ok: true, total: 0, groups: [], fetchErrors: [], formats: {} };
+    return { ok: true, total: 0, groups: [], nodesTotal: 0, nodes: [], previews: {}, previewTruncated: {}, fetchErrors: [], formats: {} };
   }
   try {
     const t0 = Date.now();
@@ -9802,10 +10045,33 @@ async function runTestBuild(body, env, ctx) {
     const groups = data.groups.map(g => ({ label: g.label, count: g.nodes.length }));
     const total = groups.reduce((s, g) => s + g.count, 0);
     const dropped = data.droppedNodes || [];
+    const clashOut = buildClashYaml(data, testCfg);
+    const base64Out = buildBase64(data);
+    const singboxOut = buildSingBox(data, testCfg);
+    const rawOut = buildRaw(data);
+    const NODE_CAP = 200;
+    const PREVIEW_MAX = 65536;
+    const allNodes = [];
+    for (const g of data.groups) {
+      for (const n of g.nodes) {
+        if (allNodes.length >= NODE_CAP) break;
+        allNodes.push({
+          name: n.outName || n.name || '',
+          orig: n.name || '',
+          group: g.label,
+          type: n.type || '',
+          server: n.server || '',
+          port: n.port || 0,
+        });
+      }
+      if (allNodes.length >= NODE_CAP) break;
+    }
     return {
       ok: true,
       total,
       groups,
+      nodesTotal: total,
+      nodes: allNodes,
       elapsedMs,
       droppedCount: dropped.length,
       droppedSample: dropped.slice(0, 5).map(d => ({
@@ -9816,10 +10082,22 @@ async function runTestBuild(body, env, ctx) {
       userInfo: data.userInfo || null,
       fetchErrors: data.fetchErrors || [],
       formats: {
-        clash: buildClashYaml(data, testCfg).length,
-        base64: buildBase64(data).length,
-        singbox: buildSingBox(data, testCfg).length,
-        raw: buildRaw(data).length,
+        clash: clashOut.length,
+        base64: base64Out.length,
+        singbox: singboxOut.length,
+        raw: rawOut.length,
+      },
+      previews: {
+        clash: clashOut.slice(0, PREVIEW_MAX),
+        base64: base64Out.slice(0, PREVIEW_MAX),
+        singbox: singboxOut.slice(0, PREVIEW_MAX),
+        raw: rawOut.slice(0, PREVIEW_MAX),
+      },
+      previewTruncated: {
+        clash: clashOut.length > PREVIEW_MAX,
+        base64: base64Out.length > PREVIEW_MAX,
+        singbox: singboxOut.length > PREVIEW_MAX,
+        raw: rawOut.length > PREVIEW_MAX,
       },
     };
   } catch (e) {

@@ -982,12 +982,24 @@ section('管理台全部按钮与交互路径');
       }
       if (body && body._test) {
         return json({
-          ok: true, total: 3, elapsedMs: 42,
+          ok: true, total: 3, nodesTotal: 3, elapsedMs: 42,
           droppedCount: 1, droppedSample: [{ name: 'BadNode', type: 'vless', missing: 'uuid' }],
           groups: [{ label: '日本', count: 2 }, { label: '香港', count: 1 }],
+          nodes: [
+            { name: 'JP-01', orig: '日本01', group: '日本', type: 'trojan', server: 'jp1.example.com', port: 443 },
+            { name: 'JP-02', orig: '日本02', group: '日本', type: 'vless', server: 'jp2.example.com', port: 443 },
+            { name: 'HK-01', orig: '香港01', group: '香港', type: 'ss', server: 'hk1.example.com', port: 8388 },
+          ],
           userInfo: 'upload=1024; download=2048; total=102400; expire=1893456000',
           fetchErrors: [{ url: 'https://bad.example.com', error: 'HTTP 502' }],
           formats: { clash: 512, base64: 128, singbox: 640, raw: 110 },
+          previews: {
+            clash: 'proxies:\n  - name: JP-01\n',
+            singbox: '{"outbounds":[{"tag":"JP-01"}]}',
+            base64: 'dHJvamFuOi8v',
+            raw: 'trojan://pw@jp1.example.com:443#JP-01',
+          },
+          previewTruncated: { clash: false, singbox: false, base64: false, raw: false },
         });
       }
       if (body && !body._action) {
@@ -1251,6 +1263,42 @@ section('管理台全部按钮与交互路径');
   await flush();
   ok(page.clipboardWrites.length === clipBeforeGrp + 1 && page.clipboardWrites[clipBeforeGrp].includes('group='),
     '点击 .gcopy 复制含 group 参数的订阅链接');
+  // 10a. 节点明细搜索筛选 & 配置预览复制/下载
+  const nodeRowsInit = page.get('testResult').querySelectorAll('.node-row');
+  ok(nodeRowsInit.length === 3, '测试工作台默认渲染 3 条节点明细（实得 ' + nodeRowsInit.length + '）');
+  const nodeSearch = page.get('testResult').querySelector('#testNodeSearch');
+  nodeSearch.value = 'hk1';
+  nodeSearch.dispatchEvent({ type: 'input', target: nodeSearch });
+  ok(page.get('testResult').querySelectorAll('.node-row').length === 1, '按服务器关键词搜索筛选出 1 条匹配节点');
+  nodeSearch.value = 'NO_MATCH_XYZ';
+  nodeSearch.dispatchEvent({ type: 'input', target: nodeSearch });
+  ok(page.get('testResult').querySelectorAll('.node-row').length === 0
+    && page.get('testResult').querySelector('#testNodeList').innerHTML.includes('node-empty'),
+    '无匹配节点时展示空状态提示');
+  nodeSearch.value = '';
+  nodeSearch.dispatchEvent({ type: 'input', target: nodeSearch });
+  const nodeGrpSel = page.get('testResult').querySelector('#testNodeGroup');
+  nodeGrpSel.value = '日本';
+  nodeGrpSel.dispatchEvent({ type: 'change', target: nodeGrpSel });
+  ok(page.get('testResult').querySelectorAll('.node-row').length === 2, '按分组筛选出 2 条日本节点');
+  const previewTabBtn = page.get('testResult').querySelectorAll('[data-insp]').find((b) => b.getAttribute('data-insp') === 'preview');
+  previewTabBtn.click();
+  const cfgPreEl = page.get('testResult').querySelector('#testCfgPre');
+  ok(String(cfgPreEl.textContent).includes('proxies:'), '切换配置预览默认展示 Clash YAML');
+  const sbFmtBtn = page.get('testResult').querySelectorAll('[data-cfg-fmt]').find((b) => b.getAttribute('data-cfg-fmt') === 'singbox');
+  sbFmtBtn.click();
+  ok(String(cfgPreEl.textContent).includes('outbounds'), '切换配置格式可预览 Sing-box JSON');
+  const clipBeforeCfg = page.clipboardWrites.length;
+  page.get('testResult').querySelector('#btnTestCopyCfg').click();
+  await flush();
+  ok(page.clipboardWrites.length === clipBeforeCfg + 1 && page.clipboardWrites[clipBeforeCfg].includes('outbounds'),
+    '点击 #btnTestCopyCfg 复制当前格式配置');
+  const dlBeforeCfg = page.downloads.length;
+  page.get('testResult').querySelector('#btnTestDlCfg').click();
+  ok(page.downloads.length === dlBeforeCfg + 1
+    && page.downloads[dlBeforeCfg].content.includes('outbounds')
+    && page.downloads[dlBeforeCfg].type.includes('json'),
+    '点击 #btnTestDlCfg 触发对应格式文件下载');
   page.get('sources').value = '';
   page.get('manualNodes').value = '';
   page.get('btnTest').click();
